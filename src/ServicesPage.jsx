@@ -47,7 +47,7 @@ const ServiceSection = ({ id, image, imageAlt, title, description, features, par
     }, [imageOnRight]);
 
     return (
-        <section id={id} ref={ref} className="py-16 px-6 lg:py-24 flex items-center bg-background border-t border-bento/50 overflow-hidden">
+        <section id={id} data-panel="true" ref={ref} className="py-16 px-6 lg:py-24 flex items-center bg-background border-t border-bento/50 overflow-hidden">
             <div className={`max-w-screen-2xl mx-auto w-full grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-20 items-center ${!imageOnRight ? 'lg:[direction:rtl]' : ''}`}>
                 {/* Text block */}
                 <div className="lg:[direction:ltr] lg:col-span-2 space-y-6 md:space-y-8">
@@ -107,7 +107,7 @@ const ServicesPage = () => {
     return (
         <div className="bg-background min-h-screen text-foreground selection:bg-[#FF9F1B]/20 pt-0">
 
-            <section className="border-b border-bento/50 px-6 pb-12 pt-28 md:pb-16 md:pt-32">
+            <section data-panel="true" className="border-b border-bento/50 px-6 pb-12 pt-28 md:pb-16 md:pt-32">
                 <div className="mx-auto max-w-7xl">
                     <span className="mb-4 block text-xs font-bold uppercase tracking-[0.2em] text-[#FF9F1B] md:text-sm">InfinityX Services</span>
                     <h1 className="max-w-4xl text-4xl font-display font-bold tracking-tight text-foreground md:text-6xl lg:text-7xl">

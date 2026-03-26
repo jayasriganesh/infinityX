@@ -30,6 +30,14 @@ const CSERIES_IMAGES = {
 };
 const PRO_IMAGE = `${BASE}images/ID2.png`;
 
+const PRODUCT_PANEL = 'px-6 py-14 md:py-16 lg:py-20';
+const PRODUCT_PANEL_MIN = 'min-h-[calc(100svh-9rem)]';
+const PRODUCT_SHELL = 'mx-auto w-full max-w-screen-2xl';
+const PRODUCT_GRID = 'grid grid-cols-1 items-center gap-12 lg:grid-cols-12 xl:gap-16';
+const PRODUCT_MEDIA_FRAME = 'relative flex min-h-[300px] items-center justify-center overflow-hidden rounded-[32px] border border-foreground/8 bg-[#F7F7F7] p-6 md:min-h-[420px] md:p-10';
+const PRODUCT_MEDIA_FRAME_DARK = 'relative flex min-h-[300px] items-center justify-center overflow-hidden rounded-[32px] border border-white/10 bg-white/5 p-6 md:min-h-[420px] md:p-10';
+const TARGET_SCROLL_MARGIN = 'scroll-mt-32 md:scroll-mt-36';
+
 
 // ═══════════════════════════════════════════════════════════════════════
 // SECTION 1 — HERO
@@ -56,11 +64,11 @@ const Hero = ({ onExplore, onCompare }) => {
     }, []);
 
     return (
-        <section ref={ref} className="pt-28 pb-16 lg:py-28 bg-background flex items-center px-6 overflow-hidden">
-            <div className="max-w-screen-2xl mx-auto w-full grid grid-cols-1 lg:grid-cols-11 gap-12 lg:gap-16 items-center">
+        <section data-panel="true" ref={ref} className="bg-background px-6 pb-16 pt-24 md:pb-20 md:pt-28 lg:pb-20 lg:pt-28 overflow-hidden">
+            <div className={`${PRODUCT_SHELL} ${PRODUCT_PANEL_MIN} ${PRODUCT_GRID}`}>
 
                 {/* Left: Text (55%) */}
-                <div className="lg:col-span-6 space-y-8">
+                <div className="lg:col-span-5 space-y-8">
                     <span className="hero-tag inline-block text-[#FF9F1B] font-bold tracking-[0.2em] uppercase text-xs md:text-sm">
                         InfinityX · Products
                     </span>
@@ -101,15 +109,17 @@ const Hero = ({ onExplore, onCompare }) => {
                 </div>
 
                 {/* Right: Panel image (45%) */}
-                <div className="hero-panel relative lg:col-span-5">
-                    <div className="absolute inset-0 -m-16 bg-[#FF9F1B]/8 rounded-full blur-3xl pointer-events-none" />
-                    <img
-                        src={PRO_IMAGE}
-                        alt="InfinityX Interactive Display"
-                        loading="eager"
-                        fetchpriority="high"
-                        className="relative w-full max-h-[700px] object-contain drop-shadow-2xl"
-                    />
+                <div className="hero-panel relative lg:col-span-7">
+                    <div className={PRODUCT_MEDIA_FRAME}>
+                        <div className="absolute inset-0 bg-[#FF9F1B]/6 blur-3xl pointer-events-none" />
+                        <img
+                            src={PRO_IMAGE}
+                            alt="InfinityX Interactive Display"
+                            loading="eager"
+                            fetchpriority="high"
+                            className="relative w-full max-h-[560px] object-contain drop-shadow-2xl"
+                        />
+                    </div>
                 </div>
             </div>
         </section>
@@ -128,14 +138,14 @@ const SERIES_TABS = [
 
 const SeriesNav = ({ activeTab, onTabClick, onCompare }) => {
     return (
-        <div className="sticky top-24 z-40 bg-[#F9F9F9] border-b border-bento/50">
-            <div className="max-w-screen-2xl mx-auto px-6 h-14 flex items-center justify-between">
+        <div className="sticky top-20 z-40 border-b border-bento/50 bg-[#F9F9F9]/95 backdrop-blur">
+            <div className={`${PRODUCT_SHELL} flex h-16 items-center justify-between gap-4 px-6`}>
                 <div className="flex items-center gap-2 md:gap-6">
                     {SERIES_TABS.map(tab => (
                         <button
                             key={tab.id}
                             onClick={() => onTabClick(tab.id)}
-                            className="relative h-14 flex items-center px-2 font-bold text-xs tracking-widest uppercase transition-colors"
+                            className="relative flex h-16 items-center px-2 font-bold text-xs tracking-widest uppercase transition-colors"
                             style={{ color: activeTab === tab.id ? '#1D1D1F' : 'rgba(29,29,31,0.5)' }}
                         >
                             {tab.label}
@@ -185,8 +195,8 @@ const PRODUCT_USE_CASES = [
 ];
 
 const ProductUseCases = () => (
-    <section className="border-b border-bento/50 bg-[#F9F9F9] px-6 py-12 md:py-16">
-        <div className="mx-auto max-w-screen-2xl">
+    <section data-panel="true" className={`border-b border-bento/50 bg-[#F9F9F9] ${PRODUCT_PANEL}`}>
+        <div className={`${PRODUCT_SHELL} ${PRODUCT_PANEL_MIN} flex flex-col justify-center`}>
             <div className="mb-10 max-w-3xl">
                 <span className="mb-4 block text-xs font-bold uppercase tracking-[0.2em] text-[#FF9F1B] md:text-sm">Use Cases</span>
                 <h2 className="mb-4 text-3xl font-display font-bold tracking-tight text-foreground md:text-5xl">Choose the right panel for the way your teams teach, train, and present.</h2>
@@ -203,7 +213,7 @@ const ProductUseCases = () => (
                         <Link
                             key={item.title}
                             to={item.to}
-                            className="group rounded-[28px] border border-foreground/8 bg-background p-8 shadow-sm transition-all hover:-translate-y-1 hover:border-[#FF9F1B]/25 hover:shadow-xl hover:shadow-[#FF9F1B]/5"
+                            className="group rounded-[28px] border border-foreground/8 bg-background p-8 transition-colors hover:border-[#FF9F1B]/25"
                         >
                             <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FF9F1B]/10 text-[#FF9F1B]">
                                 <Icon size={24} />
@@ -260,11 +270,11 @@ const ValueSeries = () => {
     }, []);
 
     return (
-        <section id="value" ref={ref} className="bg-background border-t border-bento/50 py-12 md:py-32 px-6 overflow-hidden">
-            <div className="max-w-screen-2xl mx-auto w-full grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-24 items-center">
+        <section id="value" data-panel="true" ref={ref} className={`bg-background border-t border-bento/50 overflow-hidden ${PRODUCT_PANEL} ${TARGET_SCROLL_MARGIN}`}>
+            <div className={`${PRODUCT_SHELL} ${PRODUCT_PANEL_MIN} ${PRODUCT_GRID}`}>
 
                 {/* Left: Text block */}
-                <div className="lg:col-span-2 space-y-8">
+                <div className="lg:col-span-5 space-y-8">
                     <span className="vs-text block text-[#FF9F1B] font-bold tracking-[0.2em] uppercase text-xs md:text-sm">
                         Value Series
                     </span>
@@ -296,9 +306,9 @@ const ValueSeries = () => {
                     </div>
 
                     {/* Spec grid */}
-                    <div className="vs-grid grid grid-cols-3 gap-3">
+                    <div className="vs-grid grid grid-cols-2 gap-3 sm:grid-cols-3">
                         {VALUE_SPECS.map((spec, i) => (
-                            <div key={i} className="vs-card bg-bento rounded-2xl p-4 flex flex-col gap-2 border border-foreground/5 hover:border-[#FF9F1B]/30 transition-colors shadow-sm">
+                            <div key={i} className="vs-card rounded-2xl border border-foreground/8 bg-[#FCFCFC] p-4 flex flex-col gap-2 transition-colors hover:border-[#FF9F1B]/25">
                                 <span className="text-[#FF9F1B]">{spec.icon}</span>
                                 <span className="font-bold text-foreground text-sm leading-tight">{spec.value}</span>
                                 <span className="text-foreground/50 text-xs font-medium">{spec.label}</span>
@@ -317,15 +327,17 @@ const ValueSeries = () => {
                 </div>
 
                 {/* Right: Panel image */}
-                <div className="vs-img relative lg:col-span-3">
-                    <div className="absolute inset-0 -m-12 bg-[#FF9F1B]/6 rounded-3xl blur-3xl pointer-events-none" />
-                    <img
-                        key={activeSize}
-                        src={VALUE_IMAGES[activeSize]}
-                        alt="InfinityX Value Series Interactive Display"
-                        loading="eager"
-                        className="relative w-full max-h-[800px] object-contain drop-shadow-2xl transition-opacity duration-300"
-                    />
+                <div className="vs-img relative lg:col-span-7">
+                    <div className={PRODUCT_MEDIA_FRAME}>
+                        <div className="absolute inset-0 bg-[#FF9F1B]/5 blur-3xl pointer-events-none" />
+                        <img
+                            key={activeSize}
+                            src={VALUE_IMAGES[activeSize]}
+                            alt="InfinityX Value Series Interactive Display"
+                            loading="eager"
+                            className="relative w-full max-h-[560px] object-contain drop-shadow-2xl transition-opacity duration-300"
+                        />
+                    </div>
                 </div>
             </div>
         </section>
@@ -364,22 +376,24 @@ const CSeries = () => {
     }, []);
 
     return (
-        <section id="cseries" ref={ref} className="bg-foreground border-t border-[#FF9F1B]/20 py-12 md:py-32 px-6 overflow-hidden">
-            <div className="max-w-screen-2xl mx-auto w-full grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-24 items-center">
+        <section id="cseries" data-panel="true" ref={ref} className={`bg-[#1E1E21] border-t border-[#FF9F1B]/12 overflow-hidden ${PRODUCT_PANEL} ${TARGET_SCROLL_MARGIN}`}>
+            <div className={`${PRODUCT_SHELL} ${PRODUCT_PANEL_MIN} ${PRODUCT_GRID}`}>
 
                 {/* Left: Panel image */}
-                <div className="cs-img relative lg:col-span-3 order-2 lg:order-1">
-                    <div className="absolute inset-0 -m-12 bg-[#FF9F1B]/10 rounded-3xl blur-3xl pointer-events-none" />
-                    <img
-                        src={CSERIES_IMAGES[activeSize]}
-                        alt="InfinityX C-Series Corporate Display"
-                        loading="eager"
-                        className="relative w-full max-h-[800px] object-contain drop-shadow-2xl"
-                    />
+                <div className="cs-img relative lg:col-span-7 order-2 lg:order-1">
+                    <div className={PRODUCT_MEDIA_FRAME_DARK}>
+                        <div className="absolute inset-0 bg-[#FF9F1B]/8 blur-3xl pointer-events-none" />
+                        <img
+                            src={CSERIES_IMAGES[activeSize]}
+                            alt="InfinityX C-Series Corporate Display"
+                            loading="eager"
+                            className="relative w-full max-h-[560px] object-contain drop-shadow-2xl"
+                        />
+                    </div>
                 </div>
 
                 {/* Right: Text block */}
-                <div className="lg:col-span-2 space-y-8 order-1 lg:order-2">
+                <div className="lg:col-span-5 space-y-8 order-1 lg:order-2">
                     <span className="cs-text inline-flex items-center gap-2 text-white/60 font-bold tracking-[0.2em] uppercase text-xs md:text-sm">
                         <span className="bg-white/10 px-3 py-1 rounded-full">C-Series · Corporate</span>
                     </span>
@@ -482,12 +496,12 @@ const ProSeries = () => {
     }, []);
 
     return (
-        <section id="pro" ref={ref} className="py-12 md:py-32 px-6 bg-background border-t border-bento/50 overflow-hidden relative">
+        <section id="pro" data-panel="true" ref={ref} className={`bg-background border-t border-bento/50 overflow-hidden relative ${PRODUCT_PANEL} ${TARGET_SCROLL_MARGIN}`}>
             {/* Atmospheric orange blurs */}
             <div className="absolute top-0 left-0 w-96 h-96 bg-[#FF9F1B]/8 rounded-full blur-3xl pointer-events-none -translate-x-1/2 -translate-y-1/2" />
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#FF9F1B]/8 rounded-full blur-3xl pointer-events-none translate-x-1/2 translate-y-1/2" />
 
-            <div className="max-w-screen-2xl mx-auto relative z-10">
+            <div className={`${PRODUCT_SHELL} ${PRODUCT_PANEL_MIN} relative z-10 flex flex-col justify-center`}>
                 {/* Header */}
                 <div className="text-center mb-12 md:mb-20 space-y-4">
                     <div className="flex items-center justify-center gap-3 flex-wrap">
@@ -507,7 +521,7 @@ const ProSeries = () => {
                 </div>
 
                 {/* Triple column: Hardware | Panel | AI */}
-                <div className="grid grid-cols-1 lg:grid-cols-11 gap-10 lg:gap-8 items-center">
+                <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
 
                     {/* Left: Hardware stats */}
                     <div className="pro-stats lg:col-span-3 space-y-6">
@@ -524,27 +538,31 @@ const ProSeries = () => {
                     </div>
 
                     {/* Center: Panel image */}
-                    <div className="pro-img relative lg:col-span-5 flex flex-col items-center gap-8">
-                        <div className="absolute inset-0 bg-[#FF9F1B]/6 rounded-3xl blur-3xl pointer-events-none" />
-                        <img
-                            src={PRO_IMAGE}
-                            alt="EyeRIS A10 Pro Interactive Display"
-                            loading="eager"
-                            className="relative w-full max-h-[700px] object-contain drop-shadow-2xl"
-                        />
-                        {/* Size selector below panel */}
-                        <div className="relative z-10 flex flex-col items-center gap-3">
-                            <p className="text-xs font-bold text-foreground/40 uppercase tracking-widest">Available Sizes</p>
-                            <div className="flex gap-3">
-                                {['65"', '75"', '86"'].map((size, i) => (
-                                    <span key={size} className={`px-5 py-2 rounded-full font-bold text-sm ${i === 1 ? 'bg-[#FF9F1B] text-white' : 'bg-bento text-foreground/60'}`}>
-                                        {size}
-                                    </span>
-                                ))}
+                    <div className="pro-img relative lg:col-span-6">
+                        <div className={PRODUCT_MEDIA_FRAME}>
+                            <div className="absolute inset-0 bg-[#FF9F1B]/6 blur-3xl pointer-events-none" />
+                            <div className="relative z-10 flex flex-col items-center gap-8">
+                                <img
+                                    src={PRO_IMAGE}
+                                    alt="EyeRIS A10 Pro Interactive Display"
+                                    loading="eager"
+                                    className="w-full max-h-[500px] object-contain drop-shadow-2xl"
+                                />
+                                {/* Size selector below panel */}
+                                <div className="flex flex-col items-center gap-3">
+                                    <p className="text-xs font-bold text-foreground/40 uppercase tracking-widest">Available Sizes</p>
+                                    <div className="flex gap-3">
+                                        {['65"', '75"', '86"'].map((size, i) => (
+                                            <span key={size} className={`px-5 py-2 rounded-full font-bold text-sm ${i === 1 ? 'bg-[#FF9F1B] text-white' : 'bg-bento text-foreground/60'}`}>
+                                                {size}
+                                            </span>
+                                        ))}
+                                    </div>
+                                    <p className="text-foreground/40 text-xs font-medium text-center mt-1">
+                                        Mohs 9 Glass · Android 14 · 8GB RAM · 128GB + Unlimited Cloud · 3-Year Onsite Warranty
+                                    </p>
+                                </div>
                             </div>
-                            <p className="text-foreground/40 text-xs font-medium text-center mt-1">
-                                Mohs 9 Glass · Android 14 · 8GB RAM · 128GB + Unlimited Cloud · 3-Year Onsite Warranty
-                            </p>
                         </div>
                     </div>
 
@@ -607,31 +625,31 @@ const ComparisonTable = ({ tableRef }) => {
     }, []);
 
     return (
-        <section id="compare" ref={(el) => { ref.current = el; if (tableRef) tableRef.current = el; }} className="py-12 md:py-32 px-6 bg-[#F9F9F9] border-t border-bento/50">
-            <div className="max-w-7xl mx-auto">
+        <section id="compare" data-panel="true" ref={(el) => { ref.current = el; if (tableRef) tableRef.current = el; }} className={`border-t border-bento/50 bg-[#F9F9F9] ${PRODUCT_PANEL} ${TARGET_SCROLL_MARGIN}`}>
+            <div className={`${PRODUCT_SHELL} ${PRODUCT_PANEL_MIN} flex flex-col justify-center`}>
                 <div className="text-center mb-16 ct-fade">
                     <span className="text-[#FF9F1B] font-bold tracking-[0.2em] uppercase text-xs mb-4 block">Side-by-Side</span>
-                    <h2 className="font-display font-bold text-3xl md:text-5xl tracking-tight text-foreground mb-4">Compare the Series.</h2>
-                    <p className="text-base md:text-xl text-foreground/60 font-medium">Find the right panel for your space, side by side.</p>
+                    <h2 className="font-display font-bold text-3xl md:text-5xl tracking-tight text-foreground mb-4">Compare the series.</h2>
+                    <p className="text-base md:text-xl text-foreground/60 font-medium">A clean specification view for buyers comparing classroom and enterprise panel options.</p>
                 </div>
 
-                <div className="ct-fade overflow-x-auto rounded-3xl border border-foreground/10 shadow-xl">
+                <div className="ct-fade overflow-x-auto rounded-[28px] border border-foreground/10 bg-white">
                     <table className="w-full text-left border-collapse min-w-[680px]">
                         <thead>
                             <tr>
-                                <th className="p-5 bg-background border-b border-foreground/10 font-bold text-foreground/40 uppercase tracking-widest text-xs w-1/4">Specification</th>
-                                <th className="p-5 bg-background border-b border-foreground/10 text-center">
+                                <th className="p-5 bg-[#FAFAFA] border-b border-foreground/10 font-bold text-foreground/40 uppercase tracking-widest text-xs w-1/4">Specification</th>
+                                <th className="p-5 bg-[#FAFAFA] border-b border-foreground/10 text-center">
                                     <span className="text-foreground/40 text-xs uppercase tracking-widest block mb-1">Standard</span>
-                                    <span className="font-bold text-foreground text-sm">Eco Series</span>
+                                    <span className="font-bold text-foreground text-sm">Value Series</span>
                                 </th>
-                                <th className="p-5 bg-background border-b border-foreground/10 text-center">
+                                <th className="p-5 bg-[#FAFAFA] border-b border-foreground/10 text-center">
                                     <span className="text-foreground/40 text-xs uppercase tracking-widest block mb-1">Corporate</span>
                                     <span className="font-bold text-foreground text-sm">C-Series</span>
                                 </th>
                                 {/* Pro column — highlighted */}
-                                <th className="p-5 bg-[#FF9F1B]/8 border-b border-[#FF9F1B]/20 text-center relative">
+                                <th className="p-5 bg-[#FAFAFA] border-b border-foreground/10 text-center">
 
-                                    <span className="text-[#FF9F1B] text-xs uppercase tracking-widest block mb-1 mt-2">Flagship</span>
+                                    <span className="text-foreground/40 text-xs uppercase tracking-widest block mb-1 mt-2">Flagship</span>
                                     <span className="font-bold text-foreground text-sm">Pro Series</span>
                                 </th>
                             </tr>
@@ -640,7 +658,7 @@ const ComparisonTable = ({ tableRef }) => {
                             {COMPARISON_ROWS.map((row, i) => (
                                 <tr
                                     key={i}
-                                    className={`border-b border-foreground/5 last:border-0 group hover:bg-[#FF9F1B]/5 transition-colors ${i % 2 === 0 ? 'bg-background' : 'bg-bento/40'}`}
+                                    className={`border-b border-foreground/8 last:border-0 ${i % 2 === 0 ? 'bg-white' : 'bg-[#FCFCFC]'}`}
                                 >
                                     <td className="p-5 font-bold text-foreground/50 text-xs uppercase tracking-wide">{row.feature}</td>
                                     <td className="p-5 text-center text-foreground/70">
@@ -649,7 +667,7 @@ const ComparisonTable = ({ tableRef }) => {
                                     <td className="p-5 text-center text-foreground/70">
                                         {row.cseries ? row.cseries : <Minus className="w-4 h-4 text-foreground/20 mx-auto" />}
                                     </td>
-                                    <td className="p-5 text-center bg-[#FF9F1B]/5 font-semibold text-foreground border-x border-[#FF9F1B]/10">
+                                    <td className="p-5 text-center font-semibold text-foreground">
                                         {row.pro}
                                     </td>
                                 </tr>
@@ -659,10 +677,10 @@ const ComparisonTable = ({ tableRef }) => {
                 </div>
 
                 {/* Bottom CTA card */}
-                <div className="ct-fade mt-8 rounded-3xl bg-bento border border-foreground/5 p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+                <div className="ct-fade mt-8 flex flex-col md:flex-row items-center justify-between gap-6 rounded-[28px] border border-foreground/10 bg-white p-8 md:p-10">
                     <div>
                         <p className="font-bold text-foreground text-lg mb-1">Not sure which series fits you?</p>
-                        <p className="text-foreground/60 font-medium">Let our team help you pick the right panel for your space.</p>
+                        <p className="text-foreground/60 font-medium">Tell us your room size, users, and collaboration needs and we will recommend the best panel tier.</p>
                     </div>
                     <button
                         onClick={() => document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' })}
@@ -717,11 +735,19 @@ const StatsStrip = () => {
     }, []);
 
     return (
-        <section ref={ref} className="py-12 md:py-24 bg-foreground border-t border-[#FF9F1B]/10">
-            <div className="max-w-7xl mx-auto px-6">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-0">
+        <section data-panel="true" ref={ref} className={`bg-foreground border-t border-[#FF9F1B]/10 ${PRODUCT_PANEL}`}>
+            <div className={`${PRODUCT_SHELL} min-h-[calc(72svh-9rem)] flex flex-col justify-center`}>
+                <div className="mb-10 max-w-2xl">
+                    <span className="mb-3 block text-xs font-bold uppercase tracking-[0.2em] text-[#FF9F1B]">Deployment Proof</span>
+                    <h2 className="font-display text-3xl font-bold tracking-tight text-white md:text-5xl">Built for institution-scale rollouts.</h2>
+                    <p className="mt-4 text-base font-medium leading-relaxed text-white/60 md:text-lg">
+                        A quick view of the deployment scale, warranty commitment, and classroom impact behind the InfinityX product line.
+                    </p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-0 border-y border-white/10 md:grid-cols-4">
                     {STATS.map((stat, i) => (
-                        <div key={i} className={`flex flex-col items-center text-center py-8 px-4 ${i < STATS.length - 1 ? 'border-r border-white/10' : ''}`}>
+                        <div key={i} className={`flex flex-col items-center text-center px-4 py-10 ${i < STATS.length - 1 ? 'border-r border-white/10' : ''}`}>
                             <span
                                 id={`stat-val-${i}`}
                                 className="font-display font-extrabold text-5xl md:text-6xl text-[#FF9F1B] mb-3"
@@ -787,12 +813,12 @@ const EnquiryForm = () => {
     const sizeOptions = ['65"', '75"', '86"'];
 
     return (
-        <section id="enquiry" ref={ref} className="py-16 md:py-32 px-6 bg-background border-t border-bento/50">
-            <div className="max-w-6xl mx-auto">
-                <div className="ef-fade rounded-3xl overflow-hidden shadow-2xl flex flex-col lg:flex-row">
+        <section id="enquiry" data-panel="true" ref={ref} className={`bg-background border-t border-bento/50 ${PRODUCT_PANEL} ${TARGET_SCROLL_MARGIN}`}>
+            <div className={`${PRODUCT_SHELL} ${PRODUCT_PANEL_MIN} flex items-center`}>
+                <div className="ef-fade grid w-full overflow-hidden rounded-[32px] border border-foreground/8 bg-white lg:grid-cols-[0.95fr_1.05fr]">
 
                     {/* Left: Dark panel */}
-                    <div className="lg:w-2/5 bg-foreground p-10 md:p-14 flex flex-col justify-between relative overflow-hidden">
+                    <div className="bg-foreground p-10 md:p-14 flex flex-col justify-between relative overflow-hidden">
                         <div className="absolute top-0 right-0 w-64 h-64 bg-[#FF9F1B]/10 rounded-full blur-3xl pointer-events-none" />
                         <div className="relative z-10">
                             <span className="text-[#FF9F1B] font-bold tracking-[0.2em] uppercase text-xs block mb-6">Get a Demo</span>
@@ -852,7 +878,7 @@ const EnquiryForm = () => {
                     </div>
 
                     {/* Right: Form */}
-                    <div className="lg:w-3/5 bg-[#F9F9F9] p-10 md:p-14">
+                    <div className="bg-[#F9F9F9] p-10 md:p-14">
                         <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
                             <input type="hidden" name="inquiry_type" value={`Interested Series: ${selectedSeries} | Size: ${selectedSize}`} />
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1040,15 +1066,15 @@ const ProductsPage = () => {
 
     return (
         <div className="bg-background min-h-screen text-foreground selection:bg-[#FF9F1B]/20 selection:text-[#FF9F1B]">
-            {/* S1: Hero */}
-            <Hero onExplore={() => scrollTo('value')} onCompare={scrollToCompare} />
-
-            {/* S2: Sticky series nav */}
+            {/* Sticky series nav */}
             <SeriesNav
                 activeTab={activeTab}
                 onTabClick={(id) => scrollTo(id)}
                 onCompare={scrollToCompare}
             />
+
+            {/* S1: Hero */}
+            <Hero onExplore={() => scrollTo('value')} onCompare={scrollToCompare} />
 
             <ProductUseCases />
 

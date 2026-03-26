@@ -102,7 +102,7 @@ const IndiaSolutionsPage = () => {
 
   return (
     <div className="bg-background min-h-screen text-foreground pt-28 pb-20 md:pt-32">
-      <section className="px-6">
+      <section data-panel="true" className="px-6">
         <div className="max-w-7xl mx-auto">
           <span className="mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#FF9F1B] md:text-sm">
             <MapPin size={14} />
@@ -131,7 +131,7 @@ const IndiaSolutionsPage = () => {
         </div>
       </section>
 
-      <section className="px-6 py-16 md:py-20">
+      <section data-panel="true" className="px-6 py-16 md:py-20">
         <div className="max-w-7xl mx-auto grid gap-6 md:grid-cols-2">
           {INDIA_USE_CASES.map((item) => (
             <Link key={item.title} to={item.to} className="rounded-[30px] border border-foreground/8 bg-[#F9F9F9] p-8 shadow-sm transition-all hover:-translate-y-1 hover:border-[#FF9F1B]/25 hover:shadow-xl hover:shadow-[#FF9F1B]/5">
@@ -145,7 +145,7 @@ const IndiaSolutionsPage = () => {
         </div>
       </section>
 
-      <section className="px-6 py-16 border-y border-bento/50 bg-[#F9F9F9]">
+      <section data-panel="true" className="px-6 py-16 border-y border-bento/50 bg-[#F9F9F9]">
         <div className="max-w-7xl mx-auto grid gap-10 lg:grid-cols-[1.05fr_1fr]">
           <div>
             <span className="mb-4 block text-xs font-bold uppercase tracking-[0.2em] text-[#FF9F1B] md:text-sm">Why This Page Matters</span>
@@ -171,7 +171,7 @@ const IndiaSolutionsPage = () => {
         </div>
       </section>
 
-      <section className="px-6 py-16 md:py-20">
+      <section data-panel="true" className="px-6 py-16 md:py-20">
         <div className="max-w-7xl mx-auto grid gap-6 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <span className="mb-4 block text-xs font-bold uppercase tracking-[0.2em] text-[#FF9F1B] md:text-sm">FAQ</span>

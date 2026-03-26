@@ -108,24 +108,25 @@ const ContactPage = () => {
         <div className="pt-28 pb-16 lg:pt-32 lg:pb-24 px-6 bg-background">
             <div className="max-w-7xl mx-auto">
                 {/* Header Sequence */}
-                <div className="text-center mb-16">
-                    <span className="anim-up inline-block text-[#FF9F1B] font-bold tracking-[0.2em] uppercase text-xs md:text-sm mb-4">Get In Touch</span>
-                    <h1 className="anim-up text-4xl md:text-6xl lg:text-7xl font-display font-bold mb-6 tracking-tight text-foreground">Contact Sales.</h1>
-                    <p className="anim-up text-xl text-foreground/60 max-w-2xl mx-auto font-medium leading-relaxed">
-                        Ready to elevate your infrastructure? Our enterprise team is here to construct bespoke solutions for your organization.
-                    </p>
-                </div>
+                <section data-panel="true">
+                    <div className="text-center mb-16">
+                        <span className="anim-up inline-block text-[#FF9F1B] font-bold tracking-[0.2em] uppercase text-xs md:text-sm mb-4">Get In Touch</span>
+                        <h1 className="anim-up text-4xl md:text-6xl lg:text-7xl font-display font-bold mb-6 tracking-tight text-foreground">Contact Sales.</h1>
+                        <p className="anim-up text-xl text-foreground/60 max-w-2xl mx-auto font-medium leading-relaxed">
+                            Ready to elevate your infrastructure? Our enterprise team is here to construct bespoke solutions for your organization.
+                        </p>
+                    </div>
 
-                {/* Products Visual Banner */}
-                <div className="anim-up mb-10 md:mb-20 relative flex items-center justify-center">
-                    <img
-                        src={`${import.meta.env.BASE_URL}images/contact-sales.png`}
-                        alt="InfinityX Product Solutions"
-                        className="relative z-10 w-full max-w-6xl h-auto object-contain select-none"
-                    />
-                </div>
+                    <div className="anim-up mb-10 md:mb-20 relative flex items-center justify-center">
+                        <img
+                            src={`${import.meta.env.BASE_URL}images/contact-sales.png`}
+                            alt="InfinityX Product Solutions"
+                            className="relative z-10 w-full max-w-6xl h-auto object-contain select-none"
+                        />
+                    </div>
+                </section>
 
-                <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-24">
+                <section data-panel="true" className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-24">
                     {/* Contact Details (Left side) */}
                     <div ref={textRef} className="lg:col-span-2 space-y-12 h-full flex flex-col justify-center relative">
                         {/* Decorative blur */}
@@ -282,7 +283,7 @@ const ContactPage = () => {
                             </form>
                         </div>
                     </div>
-                </div>
+                </section>
             </div>
         </div>
     );

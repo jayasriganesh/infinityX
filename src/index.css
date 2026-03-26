@@ -3,8 +3,23 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased overflow-x-hidden;
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 5rem;
+    scroll-snap-type: y proximity;
+  }
+
+  [data-panel='true'] {
+    scroll-snap-align: start;
   }
 }
 

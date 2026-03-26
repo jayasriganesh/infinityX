@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { BrowserRouter as Router, Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
-import { ChevronRight, ChevronLeft, Monitor, Shield, Network, Mail, ArrowRight, Video, Server, Play, Cpu, PenTool, LayoutTemplate, Wifi, Menu, X } from 'lucide-react';
+import { ChevronRight, ChevronLeft, ChevronDown, Monitor, Shield, Network, Mail, ArrowRight, Video, Server, Play, Cpu, PenTool, LayoutTemplate, Wifi, Menu, X } from 'lucide-react';
 import ProductsPage from './ProductsPage';
 import AboutPage from './AboutPage';
 import ServicesPage from './ServicesPage';
@@ -84,13 +84,13 @@ const NAV_ITEMS = [
 ];
 
 // ─── DESKTOP MEGA MENU ────────────────────────────────────────────────────────
-const DesktopMegaMenu = ({ item, isOpen, onClose }) => {
+const DesktopMegaMenu = ({ item, isOpen, onClose, onMouseEnter, onMouseLeave }) => {
   if (!item?.children) return null;
 
   const isProducts = item.label === 'Products';
   const isSupport = item.label === 'Support';
 
-  const categoryImage = 
+  const categoryImage =
     item.label === 'Products' ? `${import.meta.env.BASE_URL}images/ID2.png` :
     item.label === 'Solutions' ? `${import.meta.env.BASE_URL}images/Network.png` :
     item.label === 'Support' ? `${import.meta.env.BASE_URL}images/INFINITYX.png` :
@@ -99,37 +99,52 @@ const DesktopMegaMenu = ({ item, isOpen, onClose }) => {
 
   return (
     <div
-      className={`fixed top-20 left-0 w-full bg-white shadow-2xl border-b border-foreground/5 shadow-black/5 overflow-hidden transition-all duration-300 origin-top cursor-default h-[70vh] ${
-        isOpen ? 'opacity-100 scale-y-100 pointer-events-auto' : 'opacity-0 scale-y-95 pointer-events-none'
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      className={`absolute left-1/2 top-full z-40 w-[min(980px,calc(100vw-3rem))] -translate-x-1/2 pt-0.5 transition-all duration-200 ${
+        isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 py-12 flex gap-0 h-full">
-        
-        {/* Case 1: Products (Multi-column) */}
+      <div className={`grid border border-foreground/10 bg-white shadow-xl shadow-black/5 ${isProducts ? 'lg:grid-cols-[280px_1fr_260px]' : 'lg:grid-cols-[280px_1fr]'}`}>
         {isProducts ? (
           <>
-            {/* Left Sidebar: Categories */}
-            <div className="w-[280px] border-r border-foreground/5 pr-8 space-y-10">
-              {item.children.featured && (
-                <div>
-                  <h3 className="text-[11px] font-bold text-foreground/30 uppercase tracking-[0.2em] mb-4">Featured</h3>
-                  {item.children.featured.map(f => (
-                    <Link key={f.label} to={f.to} onClick={onClose} className="block text-sm font-bold text-foreground/80 hover:text-[#FF9F1B] py-2 transition-colors">{f.label}</Link>
+            <div className="border-r border-foreground/10 bg-[#FAFAFA] p-6">
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-foreground/40">Products</h3>
+                <p className="mt-3 text-sm leading-relaxed text-foreground/60">
+                  Browse the display categories and core product families.
+                </p>
+              </div>
+
+              {item.children.featured ? (
+                <div className="mt-8">
+                  <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-foreground/35">Featured</h3>
+                  {item.children.featured.map((featured) => (
+                    <Link
+                      key={featured.label}
+                      to={featured.to}
+                      onClick={onClose}
+                      className="block py-2 text-sm font-semibold text-foreground/80 transition-colors hover:text-[#FF9F1B]"
+                    >
+                      {featured.label}
+                    </Link>
                   ))}
                 </div>
-              )}
-              {item.children.categories.map(cat => (
-                <div key={cat.label}>
-                  <h3 className="text-[11px] font-bold text-foreground/30 uppercase tracking-[0.2em] mb-4">{cat.label}</h3>
-                  <div className="space-y-1">
-                    {cat.items.map(sub => (
-                      <Link 
-                        key={sub.label} 
-                        to={sub.to} 
-                        onClick={onClose} 
-                        className="flex items-center justify-between group py-2.5 px-3 rounded-lg hover:bg-[#FF9F1B]/5 transition-all"
+              ) : null}
+
+              {item.children.categories.map((category) => (
+                <div key={category.label} className="mt-8">
+                  <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-foreground/35">{category.label}</h3>
+                  <div className="space-y-2">
+                    {category.items.map((subItem) => (
+                      <Link
+                        key={subItem.label}
+                        to={subItem.to}
+                        onClick={onClose}
+                        className="group flex items-center justify-between py-2.5 text-sm transition-colors hover:text-[#FF9F1B]"
                       >
-                        <span className="text-[13px] font-bold text-foreground/70 group-hover:text-[#FF9F1B]">{sub.label}</span>
+                        <span className="font-semibold text-foreground/75 group-hover:text-[#FF9F1B]">{subItem.label}</span>
+                        <ChevronRight size={14} className="text-foreground/25 transition-transform group-hover:translate-x-1 group-hover:text-[#FF9F1B]" />
                       </Link>
                     ))}
                   </div>
@@ -137,103 +152,133 @@ const DesktopMegaMenu = ({ item, isOpen, onClose }) => {
               ))}
             </div>
 
-            {/* Middle: Series Grid */}
-            <div className="flex-1 px-12 grid grid-cols-2 gap-x-8 gap-y-4 items-start">
-               {/* Show specific series for the primary category */}
-               <div className="col-span-2 mb-6">
-                  <h3 className="text-sm font-bold text-[#FF9F1B] border-b border-[#FF9F1B]/10 pb-2">Interactive Flat Panels</h3>
-               </div>
-               {['Value Series', 'C-Series', 'Pro Series', 'Smart Blackboard', 'U4 Series', 'U3 Series', 'E3 Series', 'E2 Series', 'V Series', 'T Series'].map(series => (
-                 <Link 
-                  key={series} 
-                  to={series === 'Value Series' ? '/products#value' : series === 'C-Series' ? '/products#cseries' : series === 'Pro Series' ? '/products#pro' : '/products'}
-                  onClick={onClose}
-                  className="group flex items-center justify-between py-3 border-b border-foreground/5 hover:border-[#FF9F1B]/20 transition-all"
-                 >
-                   <span className="text-sm font-semibold text-foreground/60 group-hover:text-foreground transition-colors">{series}</span>
+            <div className="p-6">
+              <div className="mb-5 flex items-center justify-between border-b border-foreground/10 pb-4">
+                <div>
+                  <span className="block text-xs font-bold uppercase tracking-[0.2em] text-foreground/40">Series</span>
+                  <h3 className="mt-2 text-xl font-display font-bold text-foreground">Interactive Flat Panels</h3>
+                </div>
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground/35">10 options</span>
+              </div>
 
-                 </Link>
-               ))}
-            </div>
-
-            {/* Right: Featured Panel */}
-            <div className="w-[320px] bg-[#F9F9F9] rounded-2xl p-8 flex flex-col items-center justify-center text-center group">
-               <img src={categoryImage} alt="Products" className="w-full h-40 object-contain drop-shadow-xl mb-6 group-hover:scale-105 transition-transform duration-500" />
-               <Link to="/products" onClick={onClose} className="text-sm font-bold text-foreground hover:text-[#FF9F1B] flex items-center gap-2 group/link">
-                 All Interactive Flat Panels <ChevronRight size={16} className="group-hover/link:translate-x-1 transition-transform" />
-               </Link>
-            </div>
-          </>
-        ) : isSupport ? (
-          <>
-            {/* Support Layout */}
-            <div className="w-[280px] border-r border-foreground/5 pr-8">
-               <h3 className="text-[11px] font-bold text-foreground/30 uppercase tracking-[0.2em] mb-6">Support</h3>
-               <div className="space-y-1">
-                 {Array.isArray(item.children) && item.children.map(sub => (
-                   <Link 
-                    key={sub.label} 
-                    to={sub.to} 
-                    onClick={onClose} 
-                    className="flex items-center justify-between group py-3 px-3 rounded-lg hover:bg-[#FF9F1B]/5 transition-all"
-                   >
-                     <span className="text-[13px] font-bold text-foreground/70 group-hover:text-[#FF9F1B]">{sub.label}</span>
-
-                   </Link>
-                 ))}
-               </div>
-            </div>
-            <div className="flex-1 flex items-center justify-center p-12 relative overflow-hidden group">
-               <div className="absolute inset-0 bg-gradient-to-br from-transparent to-[#FF9F1B]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-               <div className="z-10 text-center space-y-6">
-                  <img src={categoryImage} alt="Support" className="h-32 object-contain mx-auto drop-shadow-lg mb-4" />
-                  <Link to="/contact" onClick={onClose} className="text-sm font-bold text-foreground hover:text-[#FF9F1B] flex items-center gap-2 justify-center group/link">
-                    All Support <ChevronRight size={16} className="group-hover/link:translate-x-1 transition-transform" />
-                  </Link>
-               </div>
-            </div>
-          </>
-        ) : (
-          /* Default Case (Solutions, Company) */
-          <>
-            <div className="w-1/3 lg:w-1/4 border-r border-foreground/10 pr-8">
-              <h3 className="text-sm font-bold text-foreground/40 uppercase tracking-widest mb-6">{item.label}</h3>
-              <div className="space-y-2">
-                {Array.isArray(item.children) && item.children.map((child) => (
+              <div className="grid gap-3 md:grid-cols-2">
+                {['Value Series', 'C-Series', 'Pro Series', 'Smart Blackboard', 'U4 Series', 'U3 Series', 'E3 Series', 'E2 Series', 'V Series', 'T Series'].map((series) => (
                   <Link
-                    key={child.to}
-                    to={child.to}
+                    key={series}
+                    to={series === 'Value Series' ? '/products#value' : series === 'C-Series' ? '/products#cseries' : series === 'Pro Series' ? '/products#pro' : '/products'}
                     onClick={onClose}
-                    className="flex items-center justify-between w-full px-4 py-3 rounded-lg text-sm font-bold text-foreground/80 hover:bg-[#FF9F1B]/5 hover:text-[#FF9F1B] transition-colors group"
+                    className="group flex items-center justify-between border-b border-foreground/8 py-3 text-sm transition-colors hover:border-[#FF9F1B]/30"
                   >
-                    {child.label}
+                    <div>
+                      <span className="block font-semibold text-foreground/80 group-hover:text-[#FF9F1B]">{series}</span>
+                    </div>
+                    <ChevronRight size={16} className="text-foreground/25 transition-transform group-hover:translate-x-1 group-hover:text-[#FF9F1B]" />
                   </Link>
                 ))}
               </div>
             </div>
 
-            <div className="flex-1 flex items-center justify-center p-8 bg-[#F9F9F9] rounded-2xl relative overflow-hidden group">
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#FF9F1B]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="flex items-center gap-8 lg:gap-16 z-10 w-full max-w-3xl">
-                    <div className="flex-1 space-y-4">
-                       <span className="px-3 py-1 bg-[#FF9F1B]/10 text-[#FF9F1B] text-xs font-bold rounded-full uppercase tracking-widest">
-                         {item.label === 'Our Clients' ? 'Trusted by Leaders' : 'Featured Explore'}
-                       </span>
-                       <h4 className="text-2xl font-display font-bold text-foreground">
-                         {item.label === 'Our Clients' ? 'Our Success Stories' : `Discover ${item.label}`}
-                       </h4>
-                       <p className="text-sm text-foreground/60 font-medium leading-relaxed">
-                         {item.label === 'Our Clients' 
-                           ? 'InfinityX is proud to partner with leading educational institutions and enterprises to deliver transformative technology infrastructure.'
-                           : 'Explore our premium range of advanced hardware and enterprise-grade integrations designed to transform your operations.'}
-                       </p>
+            <div className="border-l border-foreground/10 bg-[#FCFCFC] p-6">
+              <img src={categoryImage} alt="Products" className="h-44 w-full object-contain" />
+              <h4 className="mt-6 text-lg font-display font-bold text-foreground">Enterprise display lineup</h4>
+              <p className="mt-2 text-sm leading-relaxed text-foreground/60">
+                Compare the full panel range built for schools, campuses, and meeting spaces.
+              </p>
+              <Link to="/products" onClick={onClose} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#FF9F1B]">
+                All Interactive Flat Panels <ChevronRight size={16} />
+              </Link>
+            </div>
+          </>
+        ) : isSupport ? (
+          <>
+            <div className="border-r border-foreground/10 bg-[#FAFAFA] p-6">
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-foreground/40">Support</h3>
+                <p className="mt-3 text-sm leading-relaxed text-foreground/60">
+                  Warranty, resources, and service access in one place.
+                </p>
+              </div>
+
+              <div className="mt-8 space-y-2">
+                {Array.isArray(item.children) && item.children.map((subItem) => (
+                  <Link
+                    key={subItem.label}
+                    to={subItem.to}
+                    onClick={onClose}
+                    className="group flex items-center justify-between py-2.5 text-sm transition-colors hover:text-[#FF9F1B]"
+                  >
+                    <span className="font-semibold text-foreground/75 group-hover:text-[#FF9F1B]">{subItem.label}</span>
+                    <ChevronRight size={14} className="text-foreground/25 transition-transform group-hover:translate-x-1 group-hover:text-[#FF9F1B]" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid lg:grid-cols-[1fr_220px]">
+              <div className="p-6">
+                <h4 className="text-xl font-display font-bold text-foreground">Post-sales support and service access.</h4>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-foreground/60">
+                  Access the support flow directly from the navigation without losing context.
+                </p>
+                <div className="mt-6 grid gap-3 md:grid-cols-3">
+                  {['Warranty Policy', 'Resource Center', 'Service Request'].map((label) => (
+                    <div key={label} className="border border-foreground/10 px-4 py-4 text-sm font-semibold text-foreground/70">
+                      {label}
                     </div>
-                   <img src={categoryImage} alt={item.label} className="w-48 lg:w-64 h-auto object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-500" />
+                  ))}
                 </div>
+              </div>
+
+              <div className="border-l border-foreground/10 bg-[#FCFCFC] p-6">
+                <img src={categoryImage} alt="Support" className="mx-auto h-24 object-contain" />
+                <Link to="/contact" onClick={onClose} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#FF9F1B]">
+                  All Support <ChevronRight size={16} />
+                </Link>
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="border-r border-foreground/10 bg-[#FAFAFA] p-6">
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-foreground/40">{item.label}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-foreground/60">
+                  Direct links to the most relevant pages for this section.
+                </p>
+              </div>
+
+              <div className="mt-8 space-y-2">
+                {Array.isArray(item.children) && item.children.map((child) => (
+                  <Link
+                    key={child.to}
+                    to={child.to}
+                    onClick={onClose}
+                    className="group flex items-center justify-between py-2.5 text-sm font-semibold text-foreground/80 transition-colors hover:text-[#FF9F1B]"
+                  >
+                    {child.label}
+                    <ChevronRight size={14} className="text-foreground/25 transition-transform group-hover:translate-x-1 group-hover:text-[#FF9F1B]" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center justify-center p-6">
+              <div className="flex w-full max-w-3xl items-center gap-8 lg:gap-12">
+                <div className="flex-1 space-y-4">
+                  <h4 className="text-2xl font-display font-bold text-foreground">
+                    {item.label === 'Our Clients' ? 'Our Success Stories' : `Discover ${item.label}`}
+                  </h4>
+                  <p className="text-sm font-medium leading-relaxed text-foreground/60">
+                    {item.label === 'Our Clients'
+                      ? 'InfinityX partners with institutions and enterprises to deliver reliable technology infrastructure at deployment scale.'
+                      : 'Explore our premium range of advanced hardware and enterprise-grade integrations designed to transform your operations.'}
+                  </p>
+                </div>
+                <img src={categoryImage} alt={item.label} className="w-40 h-auto object-contain lg:w-56" />
+              </div>
             </div>
           </>
         )}
-
       </div>
     </div>
   );
@@ -245,6 +290,7 @@ const Navbar = () => {
   // expandedItems tracks which mobile accordion menus are open
   const [expandedItems, setExpandedItems] = useState({});
   const [desktopHover, setDesktopHover] = useState(null);
+  const hoverTimeoutRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -261,8 +307,24 @@ const Navbar = () => {
     return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
 
+  useEffect(() => () => {
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+  }, []);
+
   const toggleMobileAccordion = (label) => {
     setExpandedItems(prev => ({ ...prev, [label]: !prev[label] }));
+  };
+
+  const openDesktopMenu = (label) => {
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    setDesktopHover(label);
+  };
+
+  const scheduleDesktopClose = () => {
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    hoverTimeoutRef.current = setTimeout(() => {
+      setDesktopHover(null);
+    }, 140);
   };
 
   const handleMobileLeafClick = (to) => {
@@ -299,7 +361,7 @@ const Navbar = () => {
         {/* ── DESKTOP NAV (hidden on mobile) ── */}
         <div className="hidden md:flex max-w-7xl mx-auto px-6 h-20 items-center justify-between gap-8">
           <Link to="/" className="flex items-center shrink-0">
-            <img src={`${import.meta.env.BASE_URL}images/INFINITYX.png`} alt="InfinityX" className="h-16" />
+            <img src={`${import.meta.env.BASE_URL}images/INFINITYX.png`} alt="InfinityX" className="h-16 w-auto object-contain" />
           </Link>
 
           <div className="flex items-center gap-1 text-sm font-semibold text-foreground/70 h-full">
@@ -307,19 +369,22 @@ const Navbar = () => {
               <div
                 key={item.label}
                 className="relative h-full flex items-center"
-                onMouseEnter={() => setDesktopHover(item.label)}
-                onMouseLeave={() => setDesktopHover(null)}
+                onMouseEnter={() => openDesktopMenu(item.label)}
+                onMouseLeave={scheduleDesktopClose}
               >
                   <Link
                     to={item.to}
-                    className="flex items-center gap-1 px-4 py-2 rounded-xl hover:text-[#FF9F1B] hover:bg-[#FF9F1B]/5 transition-colors"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl hover:text-[#FF9F1B] hover:bg-[#FF9F1B]/5 transition-colors"
                   >
                     {item.label}
+                    {item.children ? <ChevronDown size={14} className={`transition-transform ${desktopHover === item.label ? 'rotate-180 text-[#FF9F1B]' : 'text-foreground/35'}`} /> : null}
                   </Link>
                 <DesktopMegaMenu
                   item={item}
                   isOpen={desktopHover === item.label}
                   onClose={() => setDesktopHover(null)}
+                  onMouseEnter={() => openDesktopMenu(item.label)}
+                  onMouseLeave={scheduleDesktopClose}
                 />
               </div>
             ))}
@@ -355,7 +420,7 @@ const Navbar = () => {
             <img
               src={`${import.meta.env.BASE_URL}images/INFINITYX.png`}
               alt="InfinityX"
-              className="h-9 object-contain"
+              className="h-9 w-auto object-contain"
             />
           </Link>
 
@@ -462,7 +527,7 @@ const Hero = () => {
   }, []);
 
   return (
-    <section ref={containerRef} className="pt-28 pb-16 lg:py-28 flex flex-col items-center justify-center text-center overflow-hidden relative z-10 px-6">
+    <section id="hero" data-panel="true" ref={containerRef} className="relative z-10 flex min-h-[calc(100vh-5rem)] flex-col items-center justify-center overflow-hidden px-6 pb-24 pt-24 text-center md:pb-28 lg:pb-32">
       <div className="max-w-5xl mx-auto z-10">
         <h1 className="text-dynamic-hero text-foreground mb-6 font-display font-bold flex flex-col items-center leading-[1.1] md:leading-[1.1]">
           <span className="hero-word block">Infrastructure.</span>
@@ -483,7 +548,7 @@ const Hero = () => {
 };
 
 // Reusable full-screen scroll section with alternating image placement
-const ScrollSection = ({ image, imageAlt, badge, title, description, ctaLabel, ctaTo, imageOnRight = true }) => {
+const ScrollSection = ({ id, image, imageAlt, badge, title, description, ctaLabel, ctaTo, imageOnRight = true }) => {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -522,7 +587,7 @@ const ScrollSection = ({ image, imageAlt, badge, title, description, ctaLabel, c
   }, [imageOnRight]);
 
   return (
-    <section ref={ref} className="py-16 px-6 lg:py-24 flex items-center bg-background border-t border-bento/50 overflow-hidden">
+    <section id={id} data-panel="true" ref={ref} className="flex min-h-[calc(100vh-5rem)] items-center overflow-hidden border-t border-bento/50 bg-background px-6 pb-24 pt-12 md:pb-28 md:pt-14 lg:pb-32 lg:pt-16">
       <div className={`max-w-screen-2xl mx-auto w-full grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-20 items-center ${!imageOnRight ? 'lg:[direction:rtl]' : ''}`}>
         {/* Text block — always LTR internally */}
         <div className="lg:[direction:ltr] lg:col-span-2 space-y-6">
@@ -587,7 +652,7 @@ const ClientMarquee = () => {
   ];
 
   return (
-    <section id="clients" className="py-12 md:py-20 border-y border-bento/50 bg-background overflow-hidden flex flex-col items-center">
+    <section id="clients" className="border-y border-bento/50 bg-background overflow-hidden flex flex-col items-center pb-20 pt-8 md:pb-24 md:pt-10">
       <p className="text-sm font-semibold text-foreground/50 uppercase tracking-widest mb-10 text-center px-4">Trusted Integrations & Ecosystem Partners</p>
       <div ref={marqueeRef} className="w-full relative flex whitespace-nowrap overflow-hidden group">
         <div className="marquee-track flex gap-12 md:gap-16 px-8 items-center">
@@ -650,20 +715,28 @@ const HOME_FAQS = [
 ];
 
 const HomepageStats = () => (
-  <section className="border-y border-bento/50 bg-[#F9F9F9] px-6 py-10 md:py-16">
-    <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-      {HOME_STATS.map((stat) => (
-        <div key={stat.label} className="rounded-3xl border border-foreground/5 bg-white p-6 shadow-sm">
-          <p className="mb-2 text-3xl font-display font-bold text-foreground md:text-5xl">{stat.value}</p>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-foreground/50 md:text-sm">{stat.label}</p>
+  <section id="stats-panel" data-panel="true" className="flex min-h-[calc(100vh-5rem)] items-center border-y border-bento/50 bg-[#F9F9F9] px-6 pb-20 pt-8 md:pb-24 md:pt-10">
+    <div className="mx-auto w-full max-w-7xl">
+      <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="max-w-2xl">
+          <span className="mb-3 block text-xs font-bold uppercase tracking-[0.2em] text-[#FF9F1B] md:text-sm">Proof in Deployment</span>
+          <h2 className="text-4xl font-display font-bold tracking-tight text-foreground md:text-5xl">Momentum that visitors can feel at a glance.</h2>
         </div>
-      ))}
+      </div>
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+        {HOME_STATS.map((stat) => (
+          <div key={stat.label} className="rounded-3xl border border-foreground/5 bg-white p-6 shadow-sm">
+            <p className="mb-2 text-3xl font-display font-bold text-foreground md:text-5xl">{stat.value}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-foreground/50 md:text-sm">{stat.label}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 );
 
 const HomepageIntentGrid = () => (
-  <section className="border-b border-bento/50 bg-background px-6 py-16 md:py-24">
+  <section id="intent-panel" data-panel="true" className="flex min-h-[calc(100vh-5rem)] items-center border-b border-bento/50 bg-background px-6 pb-24 pt-12 md:pb-28 md:pt-14 lg:pb-32 lg:pt-16">
     <div className="mx-auto max-w-7xl">
       <div className="mb-12 max-w-3xl">
         <span className="mb-4 block text-xs font-bold uppercase tracking-[0.2em] text-[#FF9F1B] md:text-sm">Built Around Buying Intent</span>
@@ -699,8 +772,11 @@ const HomepageIntentGrid = () => (
   </section>
 );
 
-const HomepageFaq = () => (
-  <section className="bg-background px-6 py-16 md:py-24">
+const HomepageFaq = () => {
+  const [activeFaq, setActiveFaq] = useState(0);
+
+  return (
+  <section id="faq-panel" data-panel="true" className="flex min-h-[calc(100vh-5rem)] items-center bg-background px-6 pb-24 pt-12 md:pb-28 md:pt-14 lg:pb-32 lg:pt-16">
     <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-start">
       <div>
         <span className="mb-4 block text-xs font-bold uppercase tracking-[0.2em] text-[#FF9F1B] md:text-sm">FAQ</span>
@@ -719,16 +795,45 @@ const HomepageFaq = () => (
       </div>
 
       <div className="space-y-4">
-        {HOME_FAQS.map((item) => (
-          <div key={item.question} className="rounded-3xl border border-foreground/8 bg-[#F9F9F9] p-6 shadow-sm">
-            <h3 className="mb-3 text-lg font-bold text-foreground md:text-xl">{item.question}</h3>
-            <p className="text-sm font-medium leading-relaxed text-foreground/60 md:text-base">{item.answer}</p>
+        {HOME_FAQS.map((item, index) => (
+          <div
+            key={item.question}
+            className={`border-b border-foreground/10 pb-4 transition-all ${
+              activeFaq === index
+                ? 'border-[#FF9F1B]/40'
+                : 'border-foreground/10'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => setActiveFaq(activeFaq === index ? -1 : index)}
+              className="flex w-full items-start justify-between gap-4 py-5 text-left"
+            >
+              <div>
+                <h3 className="text-lg font-bold text-foreground md:text-xl">{item.question}</h3>
+              </div>
+              <span className={`mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all ${
+                activeFaq === index
+                  ? 'border-[#FF9F1B]/25 text-[#FF9F1B]'
+                  : 'border-foreground/10 text-foreground/45'
+              }`}>
+                <ChevronDown size={18} className={`transition-transform ${activeFaq === index ? 'rotate-180' : ''}`} />
+              </span>
+            </button>
+            <div className={`grid transition-all duration-300 ${activeFaq === index ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-70'}`}>
+              <div className="overflow-hidden">
+                <div className="pb-2 pr-12">
+                  <p className="text-sm font-medium leading-relaxed text-foreground/65 md:text-base">{item.answer}</p>
+                </div>
+              </div>
+            </div>
           </div>
         ))}
       </div>
     </div>
   </section>
-);
+  );
+};
 
 
 
@@ -739,7 +844,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
           <div className="lg:col-span-2">
             <Link to="/" className="inline-block mb-6">
-              <img src={`${import.meta.env.BASE_URL}images/INTERACTIVE SMART BOARD.png`} alt="InfinityX" className="h-16" />
+              <img src={`${import.meta.env.BASE_URL}images/INFINITYX.png`} alt="InfinityX" className="h-16 w-auto object-contain" />
             </Link>
             <p className="text-white/60 font-medium max-w-sm mb-6">
               Premier system integration partner delivering high-performance IT infrastructure and intelligent display solutions.
@@ -844,12 +949,13 @@ const LandingPage = () => {
   });
 
   return (
-  <>
+  <div>
     {/* Scroll-1: Hero — text only, fullscreen */}
     <Hero />
 
     {/* Scroll-2: Products */}
     <ScrollSection
+      id="products-showcase"
       image={`${import.meta.env.BASE_URL}images/home_page_final.jpeg`}
       imageAlt="InfinityX Products"
       badge="Flagship Product"
@@ -862,6 +968,7 @@ const LandingPage = () => {
 
     {/* Scroll-3: Holistic Integration */}
     <ScrollSection
+      id="integration-showcase"
       image={`${import.meta.env.BASE_URL}images/Network.png`}
       imageAlt="Holistic Network Integration"
       badge="End-to-End Integration"
@@ -874,6 +981,7 @@ const LandingPage = () => {
 
     {/* Scroll-4: Intelligent Surveillance */}
     <ScrollSection
+      id="surveillance-showcase"
       image={`${import.meta.env.BASE_URL}images/ccCamera.png`}
       imageAlt="Intelligent Surveillance Systems"
       badge="Security & Surveillance"
@@ -886,10 +994,185 @@ const LandingPage = () => {
 
     <HomepageStats />
     <HomepageIntentGrid />
-    <ClientMarquee />
+    <div id="clients-panel" data-panel="true" className="flex min-h-[calc(100vh-5rem)] items-center pb-8">
+      <div className="w-full">
+        <ClientMarquee />
+      </div>
+    </div>
     <HomepageFaq />
-  </>
+  </div>
   );
+};
+
+const SectionScrollController = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    const main = document.querySelector('main');
+    if (!main) return undefined;
+
+    const sections = Array.from(main.querySelectorAll('[data-panel="true"]'));
+    const footer = document.querySelector('footer');
+
+    if (footer) sections.push(footer);
+    if (sections.length < 2) return undefined;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wheelThreshold = 48;
+    const lockDuration = prefersReducedMotion ? 120 : 850;
+
+    let currentIndex = 0;
+    let wheelDelta = 0;
+    let isLocked = false;
+    let lockTimer = null;
+    let wheelResetTimer = null;
+    let scrollFrame = null;
+    let initialSyncTimer = null;
+
+    const getClosestSectionIndex = () => {
+      const viewportCenter = window.scrollY + (window.innerHeight / 2);
+      let closestIndex = 0;
+      let smallestDistance = Number.POSITIVE_INFINITY;
+
+      sections.forEach((section, index) => {
+        const rect = section.getBoundingClientRect();
+        const sectionTop = rect.top + window.scrollY;
+        const sectionCenter = sectionTop + (section.offsetHeight / 2);
+        const distance = Math.abs(sectionCenter - viewportCenter);
+
+        if (distance < smallestDistance) {
+          smallestDistance = distance;
+          closestIndex = index;
+        }
+      });
+
+      return closestIndex;
+    };
+
+    const syncCurrentIndex = () => {
+      currentIndex = getClosestSectionIndex();
+    };
+
+    const isKeyboardEditableTarget = (target) => {
+      if (!(target instanceof HTMLElement)) return false;
+
+      return Boolean(
+        target.closest('input, textarea, select, [contenteditable="true"], button, a')
+      );
+    };
+
+    const hasScrollableAncestor = (target) => {
+      let node = target instanceof HTMLElement ? target : null;
+
+      while (node && node !== document.body) {
+        const style = window.getComputedStyle(node);
+        const isScrollable = /(auto|scroll)/.test(style.overflowY);
+
+        if (isScrollable && node.scrollHeight > node.clientHeight + 4) {
+          return true;
+        }
+
+        node = node.parentElement;
+      }
+
+      return false;
+    };
+
+    const releaseLock = () => {
+      if (lockTimer) clearTimeout(lockTimer);
+
+      lockTimer = window.setTimeout(() => {
+        isLocked = false;
+        syncCurrentIndex();
+      }, lockDuration);
+    };
+
+    const moveToSection = (nextIndex) => {
+      const boundedIndex = Math.max(0, Math.min(nextIndex, sections.length - 1));
+      const activeIndex = currentIndex;
+
+      if (boundedIndex === activeIndex) return;
+
+      currentIndex = boundedIndex;
+      isLocked = true;
+
+      sections[boundedIndex].scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
+
+      releaseLock();
+    };
+
+    const handleWheel = (event) => {
+      if (hasScrollableAncestor(event.target)) return;
+
+      if (isLocked) {
+        event.preventDefault();
+        return;
+      }
+
+      wheelDelta += event.deltaY;
+
+      if (wheelResetTimer) clearTimeout(wheelResetTimer);
+      wheelResetTimer = window.setTimeout(() => {
+        wheelDelta = 0;
+      }, 140);
+
+      if (Math.abs(wheelDelta) < wheelThreshold) {
+        event.preventDefault();
+        return;
+      }
+
+      const direction = wheelDelta > 0 ? 1 : -1;
+      wheelDelta = 0;
+      event.preventDefault();
+      moveToSection(currentIndex + direction);
+    };
+
+    const handleKeyDown = (event) => {
+      if (isKeyboardEditableTarget(event.target) || isLocked) return;
+
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        moveToSection(currentIndex + 1);
+      }
+
+      if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        moveToSection(currentIndex - 1);
+      }
+    };
+
+    const handleScroll = () => {
+      if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
+
+      scrollFrame = window.requestAnimationFrame(() => {
+        syncCurrentIndex();
+      });
+    };
+
+    initialSyncTimer = window.setTimeout(syncCurrentIndex, location.hash ? 260 : 80);
+
+    window.addEventListener('wheel', handleWheel, { passive: false });
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', syncCurrentIndex);
+
+    return () => {
+      window.removeEventListener('wheel', handleWheel);
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', syncCurrentIndex);
+
+      if (lockTimer) clearTimeout(lockTimer);
+      if (wheelResetTimer) clearTimeout(wheelResetTimer);
+      if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
+      if (initialSyncTimer) clearTimeout(initialSyncTimer);
+    };
+  }, [location.pathname, location.hash]);
+
+  return null;
 };
 
 const ScrollToHash = () => {
@@ -918,6 +1201,7 @@ function App() {
   return (
     <Router basename={import.meta.env.BASE_URL}>
       <ScrollToHash />
+      <SectionScrollController />
       <div className="bg-background min-h-screen text-foreground selection:bg-[#FF9F1B]/20 selection:text-[#FF9F1B] scroll-smooth flex flex-col">
         <Navbar />
         <main className="flex-grow pt-20">

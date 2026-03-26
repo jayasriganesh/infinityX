@@ -84,7 +84,7 @@ const SupportPage = () => {
     <div className="min-h-screen bg-white pt-24 pb-20">
       
       {/* ── HERO SECTION ── */}
-      <section className="max-w-7xl mx-auto px-6 mb-20 support-hero">
+      <section data-panel="true" className="max-w-7xl mx-auto px-6 mb-20 support-hero">
         <div className="bg-[#F9F9F9] rounded-[40px] p-12 lg:p-20 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[#FF9F1B]/5 to-transparent pointer-events-none" />
           <div className="max-w-2xl relative z-10">
@@ -108,7 +108,7 @@ const SupportPage = () => {
       </section>
 
       {/* ── SUPPORT CONTENT ── */}
-      <section className="max-w-7xl mx-auto px-6 mb-32">
+      <section data-panel="true" className="max-w-7xl mx-auto px-6 mb-32">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 support-grid">
           {supportCategories.map((cat) => (
             <div key={cat.id} id={cat.id} className="support-card group bg-white border border-foreground/5 rounded-3xl p-10 hover:border-[#FF9F1B]/20 hover:shadow-2xl hover:shadow-[#FF9F1B]/5 transition-all duration-500">
@@ -132,7 +132,7 @@ const SupportPage = () => {
       </section>
 
       {/* ── QUICK LINKS ── */}
-      <section className="max-w-7xl mx-auto px-6">
+      <section data-panel="true" className="max-w-7xl mx-auto px-6">
         <div className="bg-foreground text-white rounded-[40px] p-12 lg:p-20 flex flex-col lg:flex-row items-center justify-between gap-12 overflow-hidden relative">
           <div className="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
              <div className="w-full h-full bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] bg-[length:24px_24px]" />
